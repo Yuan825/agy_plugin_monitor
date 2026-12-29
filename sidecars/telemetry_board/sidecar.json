@@ -1,0 +1,21 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Telemetry",
+  "description": "Read-only local telemetry panel: context window ring, cache hit rate, turn latency timeline, tool breakdown, and multi-session usage heatmap.",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Telemetry",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Telemetry"
+      }
+    ]
+  }
+}

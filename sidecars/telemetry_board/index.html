@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="frame-src 'none'; child-src 'none'" />
+  <title>Telemetry — Antigravity</title>
+  <script src="/preload.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 14.5A7.5 7.5 0 1 1 17 14.5" />
+              <path d="M5.5 11.5h2l1.6-3.2 2 5.2 1.6-2h2" />
+            </svg>
+          </span>
+          <h1 id="ui-title" class="brand-title">遥测看板</h1>
+          <span id="live-pill" class="live-pill" title="Auto-refresh 2s">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="live-text">Live</span>
+          </span>
+        </div>
+
+        <div class="controls">
+          <label class="ctrl-select-wrap" title="Context window limit">
+            <select id="ctx-limit-select" class="ctrl-select" aria-label="Context window limit">
+              <option value="auto">Auto</option>
+              <option value="200000">200K</option>
+              <option value="256000">256K</option>
+              <option value="500000">500K</option>
+              <option value="1000000">1M</option>
+            </select>
+          </label>
+          <button id="lang-btn" type="button" class="ctrl-btn" title="Switch language">EN</button>
+          <button id="refresh-btn" type="button" class="ctrl-btn icon-only" title="Refresh now" aria-label="Refresh">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.67" />
+              <path d="M13.5 2.5v2.7h-2.7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="session-subbar" class="subbar">
+        <span id="session-title" class="subbar-title">正在读取本地会话记录…</span>
+        <span id="session-model-badge" class="model-chip hidden"></span>
+        <button id="back-current-btn" type="button" class="back-pill hidden"></button>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Telemetry views">
+        <button type="button" role="tab" class="tab active" data-tab="session" aria-selected="true">
+          <span data-i18n="tabSession">当前会话</span>
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="overview" aria-selected="false">
+          <span data-i18n="tabOverview">全局用量</span>
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="sessions" aria-selected="false">
+          <span data-i18n="tabSessions">会话列表</span>
+          <span id="sessions-count-badge" class="tab-badge hidden">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="panel-session" class="tab-panel active" role="tabpanel"></section>
+      <section id="panel-overview" class="tab-panel" role="tabpanel"></section>
+      <section id="panel-sessions" class="tab-panel" role="tabpanel"></section>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

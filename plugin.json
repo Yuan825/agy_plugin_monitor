@@ -1,12 +1,12 @@
 {
-  "name": "agy-observatory",
-  "displayName": "Antigravity Observatory",
-  "version": "1.1.0",
-  "description": "Zero-intrusion, read-only local telemetry dashboard for Antigravity: monitor token usage, prompt cache hits, context window fill, estimated API cost, workflow steps, command audit logs, and Swarm activity.",
+  "name": "agy-telemetry",
+  "displayName": "Telemetry & Usage",
+  "version": "1.0.0",
+  "description": "Read-only local telemetry dashboard for Antigravity: live context window ring, prompt cache hit rate, turn latency timeline, tool call breakdown, and multi-session usage heatmap.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Open the Observatory dashboard for my latest session",
-    "Show my token usage, cache hit rate, and estimated API cost",
-    "Inspect the commands and workflow steps from the current conversation"
+    "打开右侧 Telemetry 面板，帮我看看当前会话的上下文占用和缓存命中率",
+    "分析一下我最近本地会话的 Token 消耗、耗时表现和工具调用分布",
+    "Open the Telemetry panel and inspect current context usage and turn latency"
   ]
 }
