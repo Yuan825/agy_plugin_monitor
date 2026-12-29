@@ -1,0 +1,17 @@
+{
+  "name": "agy-observatory",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Read-only Antigravity Observatory MCP App plugin for token, cache, context, workflow, command, and Swarm monitoring",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "latest",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "agy-observatory",
+  "displayName": "Antigravity Observatory",
+  "version": "1.1.0",
+  "description": "Zero-intrusion, read-only local telemetry dashboard for Antigravity: monitor token usage, prompt cache hits, context window fill, estimated API cost, workflow steps, command audit logs, and Swarm activity.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Observatory dashboard for my latest session",
+    "Show my token usage, cache hit rate, and estimated API cost",
+    "Inspect the commands and workflow steps from the current conversation"
+  ]
+}
